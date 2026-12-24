@@ -1,0 +1,9 @@
+{
+  "name": "teamcity-poc-app",
+  "version": "1.0.0",
+  "description": "Simple Node.js hello world app for TeamCity POC",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  }
+}
