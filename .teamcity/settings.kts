@@ -1,6 +1,6 @@
 import jetbrains.buildServer.configs.kotlin.*
+import jetbrains.buildServer.configs.kotlin.vcs.GitVcsRoot
 import common.DockerBuildTemplate
-import common.standardGitVcsRoot
 import common.dockerBuild
 import common.standardVcsTrigger
 
@@ -12,35 +12,35 @@ project {
     buildType(BuildAndPushDocker)
 }
 
-val AppVcsRoot = standardGitVcsRoot(
-    id = "TcDevOpsPocVcs",
-    name = "teamcity-poc-app",
-    repoUrl = "https://github.com/anushagadipudi/tcdevopspoc.git",
-    branch = "master"
-)
+object AppVcsRoot : GitVcsRoot({
+    id("TcDevOpsPocVcs")
+    name = "teamcity-poc-app"
+    url = "https://github.com/anushagadipudi/tcdevopspoc.git"
+    branch = "refs/heads/master"
+    branchSpec = "+:refs/heads/*"
+})
 
 object BuildAndPushDocker : BuildType({
     name = "Build and Push Docker Image"
     description = "Builds the Node.js app Docker image"
 
-    templates(DockerBuildTemplate)   // inherit all steps, triggers, features
+    templates(DockerBuildTemplate)
 
     vcs {
         root(AppVcsRoot)
     }
 
-    // Override only what differs from the template defaults
     params {
         param("IMAGE_NAME", "teamcity-poc-app")
-        param("DOCKERFILE_PATH", "tcdevopspoc/app/Dockerfile")
-        param("DOCKER_CONTEXT", "tcdevopspoc/app")
+        param("DOCKERFILE_PATH", "app/Dockerfile")
+        param("DOCKER_CONTEXT", "app")
     }
 
     triggers {
         standardVcsTrigger(
-            paths = listOf("tcdevopspoc/app/**")
+            paths = listOf("app/**")
         )
     }
 
-    artifactRules = "tcdevopspoc/app/** => app-source.zip"
+    artifactRules = "app/** => app-source.zip"
 })
