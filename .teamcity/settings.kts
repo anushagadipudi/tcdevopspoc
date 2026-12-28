@@ -12,7 +12,7 @@ project {
     buildType(BuildAndPushDocker)
 }
 
-object AppVcsRoot = standardGitVcsRoot(
+val AppVcsRoot = standardGitVcsRoot(
     id = "TcDevOpsPocVcs",
     name = "teamcity-poc-app",
     repoUrl = "https://github.com/anushagadipudi/tcdevopspoc.git",
