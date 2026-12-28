@@ -15,7 +15,7 @@ project {
 object AppVcsRoot = standardGitVcsRoot(
     id = "TcDevOpsPocVcs",
     name = "teamcity-poc-app",
-    repoUrl = "https://github.com/your-org/tcdevopspoc.git",
+    repoUrl = "https://github.com/anushagadipudi/tcdevopspoc.git",
     branch = "master"
 )
 
