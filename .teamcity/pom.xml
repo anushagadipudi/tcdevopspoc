@@ -74,6 +74,12 @@
 
   <dependencies>
     <dependency>
+      <groupId>com.tesla.teamcity</groupId>
+      <artifactId>teamcity-shared-lib</artifactId>
+      <version>1.0.0</version>
+      <scope>compile</scope>
+    </dependency>
+    <dependency>
       <groupId>org.jetbrains.teamcity</groupId>
       <artifactId>configs-dsl-kotlin-latest</artifactId>
       <version>${teamcity.dsl.version}</version>
