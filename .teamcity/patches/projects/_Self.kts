@@ -14,5 +14,8 @@ changeProject(DslContext.projectId) {
         add {
             password("env.DOCKER_USERNAME", "credentialsJSON:67537591-4f14-40d1-8c89-04e6ac82700b", display = ParameterDisplay.HIDDEN)
         }
+        add {
+            password("env.DOCKER_PASSWORD", "credentialsJSON:7fea4336-8231-4ee8-a3b1-d55cab8ff898", display = ParameterDisplay.HIDDEN)
+        }
     }
 }
