@@ -34,6 +34,8 @@ object BuildAndPushDocker : BuildType({
         param("IMAGE_NAME", "teamcity-poc-app")
         param("DOCKERFILE_PATH", "app/Dockerfile")
         param("DOCKER_CONTEXT", "app")
+        param("DOCKER_USERNAME", "%env.DOCKER_USERNAME%")
+        password("DOCKER_PASSWORD", "%env.DOCKER_PASSWORD%")
     }
 
     triggers {
