@@ -12,6 +12,9 @@ accordingly, and delete the patch script.
 changeProject(DslContext.projectId) {
     params {
         add {
+            param("env.DOCKER_USERNAME", "anusha466")
+        }
+        add {
             password("env.DOCKER_PASSWORD", "credentialsJSON:7fea4336-8231-4ee8-a3b1-d55cab8ff898", display = ParameterDisplay.HIDDEN)
         }
     }
